@@ -1,0 +1,31 @@
+{
+  "protocol": "json_over_websocket",
+  "definitions": {
+    "join_room": {
+      "description": "Client requests to join a room",
+      "direction": "client -> server",
+      "payload": {
+        "action": "join_room",
+        "room_id": "string",
+        "user_id": "string",
+        "route_mode": "string (p2p|server)",
+        "local_ip": "string",
+        "local_port": "integer"
+      }
+    },
+    "room_sync": {
+      "description": "Server broadcasts room state to all peers",
+      "direction": "server -> client",
+      "payload": {
+        "event": "room_sync",
+        "peers": [
+          {
+            "user_id": "string",
+            "public_ip": "string",
+            "public_port": "integer"
+          }
+        ]
+      }
+    }
+  }
+}
